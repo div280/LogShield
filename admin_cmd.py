@@ -114,6 +114,36 @@ def execute_and_log(cmd_str: str) -> None:
         tampered = 1
         tamper_type = "injection"
 
+    elif "attack gap" in lower_cmd or "gap attack" in lower_cmd or lower_cmd == "gap":
+        # Simulate deleting 50 sequential records
+        proc_name = "anti_forensics.exe"
+        task = "Log Deletion / Pruning"
+        eid = 4624
+        rid += 50
+        tampered = 1
+        tamper_type = "gap"
+        cmd_clean = "ATTACK: Selective Log Deletion (Gap Attack: 50 records dropped)"
+
+    elif "attack shuffle" in lower_cmd or "shuffle attack" in lower_cmd or lower_cmd == "shuffle":
+        # Simulate out-of-order sequence timestamp manipulation
+        proc_name = "timestamp_manipulator.exe"
+        task = "Timestamp Reordering"
+        eid = 4625
+        rid = max(1, rid - 25)
+        tampered = 1
+        tamper_type = "shuffle"
+        cmd_clean = "ATTACK: Sequence Shuffle / Timestamp Reordering"
+
+    elif "attack injection" in lower_cmd or "injection attack" in lower_cmd or lower_cmd == "injection":
+        # Simulate unauthorized process / synthetic injection
+        proc_name = "mimikatz.exe"
+        task = "Process Creation / Injected"
+        eid = 4688
+        tampered = 1
+        tamper_type = "injection"
+        account = "SYSTEM_INJECTED"
+        cmd_clean = "ATTACK: Malicious Binary Injection (mimikatz.exe invoked)"
+
     elif "whoami" in lower_cmd:
         proc_name = "whoami.exe"
         task = "Privilege Discovery"

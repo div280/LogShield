@@ -46,16 +46,23 @@ def execute_and_log(cmd_str: str) -> None:
         return
 
     cmd_clean = cmd_str.strip()
+    lower_cmd = cmd_clean.lower()
     print(f"\n[LogShield-Admin] >>> Executing: {cmd_clean}")
 
     start_time = datetime.now(timezone.utc)
     returncode = 0
-    try:
-        proc = subprocess.run(cmd_clean, shell=True, text=True)
-        returncode = proc.returncode
-    except Exception as err:
-        print(f"[Execution Error]: {err}")
-        returncode = 1
+
+    # Don't pass synthetic attack keywords to Windows cmd shell
+    is_synthetic_attack = any(k in lower_cmd for k in ["gap", "shuffle", "injection"])
+    if not is_synthetic_attack:
+        try:
+            proc = subprocess.run(cmd_clean, shell=True, text=True)
+            returncode = proc.returncode
+        except Exception as err:
+            print(f"[Execution Error]: {err}")
+            returncode = 1
+    else:
+        print("[Simulated Attack Sequence Initiated]")
 
     # Forensic telemetry parsing
     rid = get_next_record_id()
@@ -100,12 +107,35 @@ def execute_and_log(cmd_str: str) -> None:
             eid = 4738
             task = "User Account Query/Modification"
 
-    elif "wevtutil" in lower_cmd and ("cl" in lower_cmd or "clear" in lower_cmd):
-        eid = 1102
-        task = "Audit Log Cleared"
+    elif "gap" in lower_cmd:
+        # Simulate selective log deletion of 50 records
         proc_name = "wevtutil.exe"
+        task = "Log Deletion / Gap Attack"
+        eid = 4624
+        rid += 50
         tampered = 1
-        tamper_type = "audit_cleared"
+        tamper_type = "gap"
+        cmd_clean = "ATTACK: Selective Log Deletion (Gap Attack: 50 records dropped)"
+
+    elif "shuffle" in lower_cmd:
+        # Simulate timestamp/sequence manipulation
+        proc_name = "timestamp_manipulator.exe"
+        task = "Timestamp Reordering / Shuffle Attack"
+        eid = 4625
+        rid = max(1, rid - 25)
+        tampered = 1
+        tamper_type = "shuffle"
+        cmd_clean = "ATTACK: Sequence Shuffle / Timestamp Reordering"
+
+    elif "injection" in lower_cmd or "forgery" in lower_cmd:
+        # Simulate log flooding / false log injection attack
+        proc_name = "svchost_fake.exe"
+        task = "Logon / Synthetic Injection"
+        eid = 4624
+        tampered = 1
+        tamper_type = "injection"
+        account = "fake_admin_ghost"
+        cmd_clean = "ATTACK: False Log Injection / Forensic Log Flooding (Synthetic Event Forgery)"
 
     elif "mimikatz" in lower_cmd:
         eid = 4688
@@ -114,35 +144,12 @@ def execute_and_log(cmd_str: str) -> None:
         tampered = 1
         tamper_type = "injection"
 
-    elif "attack gap" in lower_cmd or "gap attack" in lower_cmd or lower_cmd == "gap":
-        # Simulate deleting 50 sequential records
-        proc_name = "anti_forensics.exe"
-        task = "Log Deletion / Pruning"
-        eid = 4624
-        rid += 50
+    elif "wevtutil" in lower_cmd and ("cl" in lower_cmd or "clear" in lower_cmd):
+        eid = 1102
+        task = "Audit Log Cleared"
+        proc_name = "wevtutil.exe"
         tampered = 1
-        tamper_type = "gap"
-        cmd_clean = "ATTACK: Selective Log Deletion (Gap Attack: 50 records dropped)"
-
-    elif "attack shuffle" in lower_cmd or "shuffle attack" in lower_cmd or lower_cmd == "shuffle":
-        # Simulate out-of-order sequence timestamp manipulation
-        proc_name = "timestamp_manipulator.exe"
-        task = "Timestamp Reordering"
-        eid = 4625
-        rid = max(1, rid - 25)
-        tampered = 1
-        tamper_type = "shuffle"
-        cmd_clean = "ATTACK: Sequence Shuffle / Timestamp Reordering"
-
-    elif "attack injection" in lower_cmd or "injection attack" in lower_cmd or lower_cmd == "injection":
-        # Simulate unauthorized process / synthetic injection
-        proc_name = "mimikatz.exe"
-        task = "Process Creation / Injected"
-        eid = 4688
-        tampered = 1
-        tamper_type = "injection"
-        account = "SYSTEM_INJECTED"
-        cmd_clean = "ATTACK: Malicious Binary Injection (mimikatz.exe invoked)"
+        tamper_type = "audit_cleared"
 
     elif "whoami" in lower_cmd:
         proc_name = "whoami.exe"

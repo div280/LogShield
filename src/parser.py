@@ -64,8 +64,48 @@ def _standardize_csv_df(df: pd.DataFrame) -> pd.DataFrame:
     Time Complexity: O(n)
     Space Complexity: O(n)
     """
-    df['time_created'] = pd.to_datetime(
-        df['time_created'], utc=True, errors='coerce')
+    # Standardize column headers: strip whitespace
+    df.columns = [str(c).strip() for c in df.columns]
+
+    # Map common column aliases to LogShield schema
+    col_map = {}
+    lower_to_orig = {c.lower(): c for c in df.columns}
+    aliases = {
+        'time_created': ['timestamp', 'time', 'datetime', 'date_time', 'systemtime', 'timecreated'],
+        'event_id': ['eventid', 'event_code', 'event', 'id'],
+        'computer': ['computer_name', 'computername', 'host', 'hostname', 'workstation', 'machine'],
+        'account_name': ['account', 'user', 'username', 'user_name', 'targetusername', 'subjectusername'],
+        'process_name': ['process', 'processname', 'image', 'processpath', 'newprocessname'],
+        'event_data': ['eventdata', 'data', 'message', 'payload'],
+        'is_tampered': ['tampered', 'label', 'target', 'is_attack']
+    }
+    for standard_col, alias_list in aliases.items():
+        if standard_col not in df.columns:
+            for alias in alias_list:
+                if alias in lower_to_orig:
+                    col_map[lower_to_orig[alias]] = standard_col
+                    break
+    if col_map:
+        df = df.rename(columns=col_map)
+
+    if 'time_created' in df.columns:
+        df['time_created'] = pd.to_datetime(
+            df['time_created'], utc=True, errors='coerce')
+        if df['time_created'].isnull().any():
+            df['time_created'] = df['time_created'].fillna(pd.Timestamp.now(tz='UTC'))
+    else:
+        df['time_created'] = pd.Timestamp.now(tz='UTC')
+
+    if 'computer' in df.columns:
+        df['computer'] = df['computer'].fillna('HOST')
+    else:
+        df['computer'] = 'HOST'
+
+    if 'is_tampered' in df.columns:
+        df['is_tampered'] = pd.to_numeric(
+            df['is_tampered'], errors='coerce').fillna(0).astype(int)
+    else:
+        df['is_tampered'] = 0
 
     if 'account_name' in df.columns:
         df['account_name'] = df['account_name'].fillna('UNKNOWN')

@@ -115,7 +115,8 @@ def build_classification_data(df: pd.DataFrame) -> dict:
                         'pct': 100.0}],
         }
 
-    normal_delta = df[df.get('if_flag', 0) == 0]['delta_t']
+    if_mask = df['if_flag'] if 'if_flag' in df.columns else pd.Series(0, index=df.index)
+    normal_delta = df[if_mask == 0]['delta_t']
     gap_threshold = float(
         normal_delta.quantile(GAP_DELTA_PERCENTILE / 100)
         if len(normal_delta) > 0 else 60.0)
@@ -160,11 +161,9 @@ def build_trend_data(df: pd.DataFrame, buckets: int = 48) -> dict:
         times.append(str(t)[:19])
         logs.append(int(len(grp)))
         events.append(int(len(grp)))
-        if_flag = grp['if_flag'] if 'if_flag' in grp.columns else 0
-        crit = (
-            grp['is_critical_event']
-            if 'is_critical_event' in grp.columns else 0)
-        alarms.append(int(if_flag.sum() + crit.sum()))
+        if_sum = int(grp['if_flag'].sum()) if 'if_flag' in grp.columns else 0
+        crit_sum = int(grp['is_critical_event'].sum()) if 'is_critical_event' in grp.columns else 0
+        alarms.append(if_sum + crit_sum)
 
     return {
         'times': times, 'logs': logs,
@@ -185,13 +184,18 @@ def build_knowledge_graph_data(
     crit_time = ''
 
     if 'account_name' in df.columns:
-        sus = df[df.get('if_flag', 0) == 1]['account_name']
-        account = str(
-            sus.mode().iloc[0] if len(sus) > 0
-            else df['account_name'].mode().iloc[0])
+        if_mask = df['if_flag'] if 'if_flag' in df.columns else pd.Series(0, index=df.index)
+        sus = df[if_mask == 1]['account_name'].dropna()
+        if len(sus) > 0 and len(sus.mode()) > 0:
+            account = str(sus.mode().iloc[0])
+        elif len(df['account_name'].dropna()) > 0 and len(df['account_name'].dropna().mode()) > 0:
+            account = str(df['account_name'].dropna().mode().iloc[0])
+        else:
+            account = 'Unknown account'
 
     if 'time_created' in df.columns:
-        sus_t = df[df.get('if_flag', 0) == 1]
+        if_mask = df['if_flag'] if 'if_flag' in df.columns else pd.Series(0, index=df.index)
+        sus_t = df[if_mask == 1]
         src = sus_t if len(sus_t) > 0 else df
         login_time = str(src['time_created'].iloc[0])[:19]
 

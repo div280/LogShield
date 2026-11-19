@@ -1,4 +1,4 @@
-# LogShield — Real-Time AI Forensic Framework
+# LogTrace — Real-Time AI Forensic Framework
 
 > **Dual-Layer Anti-Forensic Detection Platform for Windows Event Logs**  
 > Built by the Department of CSE Cyber Security, Dayananda Sagar Academy of Technology and Management (VTU).
@@ -7,7 +7,7 @@
 
 ## 🛡️ Overview
 
-LogShield is a dual-layer cybersecurity and forensic integrity framework that detects **anti-forensic tampering** in Windows Event Logs in real time.
+LogTrace is a dual-layer cybersecurity and forensic integrity framework that detects **anti-forensic tampering** in Windows Event Logs in real time.
 
 When adversaries infiltrate Windows environments, they actively attempt to manipulate event logs to hide intrusion footprints:
 - **Clearing entire audit logs** (`wevtutil cl Security` / Event ID 1102)
@@ -16,7 +16,7 @@ When adversaries infiltrate Windows environments, they actively attempt to manip
 - **Unauthorized privilege & auditing policy changes** (Event ID 4719)
 - **Malicious binary executions** (e.g. `mimikatz.exe`, `psexec.exe`)
 
-LogShield provides sub-500ms mathematical proof and behavioral anomaly alerts against these attacks.
+LogTrace provides sub-500ms mathematical proof and behavioral anomaly alerts against these attacks.
 
 ---
 
@@ -53,13 +53,13 @@ LogShield provides sub-500ms mathematical proof and behavioral anomaly alerts ag
 ### Run Locally on Your Machine
 ```powershell
 # From the project root:
-streamlit run LogShield/dashboard/app.py
+streamlit run dashboard/app.py
 ```
 
 ### Share with Teachers / Teammates Over Local Network
 Run on your laptop while connected to the same Wi-Fi or mobile hotspot:
 ```powershell
-streamlit run LogShield/dashboard/app.py --server.address 0.0.0.0
+streamlit run dashboard/app.py --server.address 0.0.0.0
 ```
 Open the printed `Network URL: http://<your-ip>:8501` on any device's browser (no installation needed on the other computer).
 
@@ -69,7 +69,7 @@ Open the printed `Network URL: http://<your-ip>:8501` on any device's browser (n
 
 Run unit and integration tests across the live engine, pipeline, and feature extractors:
 ```powershell
-python -c "import sys; sys.path.insert(0, 'LogShield'); import tests.test_live_watcher as tlw, tests.test_live_pipeline as tlp, tests.test_features as tf; tlw.test_watcher_simulation_stream(); tlp.test_live_pipeline_event_1102_critical_override(); print('ALL TESTS OK')"
+python -c "import sys; sys.path.insert(0, '.'); import tests.test_live_watcher as tlw, tests.test_live_pipeline as tlp, tests.test_features as tf; tlw.test_watcher_simulation_stream(); tlp.test_live_pipeline_event_1102_critical_override(); print('ALL TESTS OK')"
 ```
 
 ---

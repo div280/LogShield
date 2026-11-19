@@ -1,1 +1,1 @@
-"""LogShield ML models."""
+"""LogTrace ML models."""

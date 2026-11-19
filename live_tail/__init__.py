@@ -1,1 +1,1 @@
-"""LogShield live monitoring."""
+"""LogTrace live monitoring."""

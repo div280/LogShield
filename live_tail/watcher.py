@@ -1,6 +1,6 @@
 """
 watcher.py -- Real-time Windows Event Log monitoring
-for LogShield using native Windows event subscription and streaming replay.
+for LogTrace using native Windows event subscription and streaming replay.
 Target detection latency: under 500ms.
 """
 import os
@@ -15,7 +15,7 @@ import subprocess
 from datetime import datetime, timezone
 from typing import Callable, Optional, Dict, Any, List, Tuple
 
-logger = logging.getLogger("LogShield.LiveWatcher")
+logger = logging.getLogger("LogTrace.LiveWatcher")
 
 SUSPICIOUS_PROCESSES = [
     'wevtutil.exe', 'whoami.exe', 'net.exe', 'runas.exe',
@@ -152,7 +152,7 @@ class LogWatcher:
         target_fn = self._windows_worker if self._active_mode == "windows" else self._simulation_worker
         self._worker_thread = threading.Thread(
             target=target_fn,
-            name="LogShield-Watcher-Thread",
+            name="LogTrace-Watcher-Thread",
             daemon=True
         )
         self._worker_thread.start()
@@ -277,7 +277,7 @@ class LogWatcher:
                 'event_record_id': self._sim_counter,
                 'event_id': 1102,
                 'time_created': now_str,
-                'computer': 'LOGSHIELD-HOST',
+                'computer': 'LOGTRACE-HOST',
                 'provider': 'Microsoft-Windows-Eventlog',
                 'channel': 'Security',
                 'level': 'Information',
@@ -297,7 +297,7 @@ class LogWatcher:
                 'event_record_id': self._sim_counter,
                 'event_id': 4624,
                 'time_created': now_str,
-                'computer': 'LOGSHIELD-HOST',
+                'computer': 'LOGTRACE-HOST',
                 'provider': 'Microsoft-Windows-Security-Auditing',
                 'channel': 'Security',
                 'level': 'Information',
@@ -316,7 +316,7 @@ class LogWatcher:
                 'event_record_id': self._sim_counter,
                 'event_id': 4688,
                 'time_created': now_str,
-                'computer': 'LOGSHIELD-HOST',
+                'computer': 'LOGTRACE-HOST',
                 'provider': 'Microsoft-Windows-Security-Auditing',
                 'channel': 'Security',
                 'level': 'Warning',
@@ -334,7 +334,7 @@ class LogWatcher:
                 'event_record_id': max(1, self._sim_counter - 15),  # Out of sequence record ID
                 'event_id': 4625,
                 'time_created': now_str,
-                'computer': 'LOGSHIELD-HOST',
+                'computer': 'LOGTRACE-HOST',
                 'provider': 'Microsoft-Windows-Security-Auditing',
                 'channel': 'Security',
                 'level': 'Warning',

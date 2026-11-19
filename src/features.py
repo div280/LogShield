@@ -1,6 +1,6 @@
 """
 features.py -- Extracts 8 ML features from parsed
-Windows Event Log DataFrame for LogShield models.
+Windows Event Log DataFrame for LogTrace models.
 Time Complexity: O(n log n), Space Complexity: O(1) per row
 """
 import pandas as pd

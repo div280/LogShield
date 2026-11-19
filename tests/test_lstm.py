@@ -1,5 +1,5 @@
 """
-test_lstm.py -- Unit tests for LogShield LSTM Autoencoder sequence model.
+test_lstm.py -- Unit tests for LogTrace LSTM Autoencoder sequence model.
 Fast unit tests with synthetic and sampled event sequences.
 """
 import os
@@ -119,7 +119,7 @@ def test_load_lstm_raises_clean_error_when_files_missing():
     """Verify load_lstm fails closed with clean RuntimeError on missing files."""
     with pytest.raises(RuntimeError) as exc_info:
         load_lstm('models_saved/non_existent_model.keras', 'models_saved/non_existent_meta.pkl')
-    assert "LogShield LSTM model unavailable" in str(exc_info.value)
+    assert "LogTrace LSTM model unavailable" in str(exc_info.value) or "LogShield LSTM model unavailable" in str(exc_info.value)
 
 
 def test_predict_lstm_returns_flags_and_handles_short_file():

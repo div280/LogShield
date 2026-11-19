@@ -1,4 +1,4 @@
-"""LogShield dashboard live monitoring component.
+"""LogTrace dashboard live monitoring component.
 
 Provides real-time event log streaming, cryptographic HMAC chaining,
 sliding sequence checks, live telemetry charts, and live attack injection triggers.
@@ -33,9 +33,10 @@ def _format_local_time(tc_val: Any) -> str:
 
 
 def _resolve_model_path(rel_path: str) -> str:
-    """Resolve model path considering root and LogShield subfolder execution."""
+    """Resolve model path considering root and project subfolder execution."""
     candidates = [
         rel_path,
+        os.path.join("LogTrace", rel_path),
         os.path.join("LogShield", rel_path),
         os.path.join(os.path.dirname(__file__), "..", "..", rel_path)
     ]

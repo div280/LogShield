@@ -1,1 +1,1 @@
-"""LogShield source package."""
+"""LogTrace source package."""

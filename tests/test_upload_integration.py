@@ -9,9 +9,10 @@ from src.features import extract_features
 from src.hmac_chain import verify_hmac_chain, check_chain_continuity
 from src.models.isolation_forest import predict_anomalies
 
-DATA_DIR = os.environ.get(
-    'LOGSHIELD_DATA_DIR',
-    r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
+DATA_DIR = (
+    os.environ.get('LOGTRACE_DATA_DIR')
+    or os.environ.get('LOGSHIELD_DATA_DIR')
+    or r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
 )
 CLEAN_CSV = os.path.join(DATA_DIR, 'logshield_master_clean.csv')
 

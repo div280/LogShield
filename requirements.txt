@@ -1,4 +1,4 @@
-# LogShield dependencies
+# LogTrace dependencies
 # Compatible with Python 3.11+ and Python 3.13+
 # Tested with: Python 3.13.7, TensorFlow 2.21.0, scikit-learn 1.9.1
 

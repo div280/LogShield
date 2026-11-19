@@ -1,5 +1,5 @@
 """
-live_pipeline.py -- Dual-layer real-time forensic detection pipeline for LogShield.
+live_pipeline.py -- Dual-layer real-time forensic detection pipeline for LogTrace.
 Processes incoming streaming events in sub-500ms latency:
 - Layer 1: Real-time HMAC-SHA256 forward chain + sequence continuity check
 - Layer 2: Streaming features + Isolation Forest + sliding sequence check
@@ -20,7 +20,7 @@ import joblib
 
 from src.features import StreamingFeatureExtractor, CRITICAL_EVENT_IDS, SUSPICIOUS_PROCESSES
 
-logger = logging.getLogger("LogShield.LivePipeline")
+logger = logging.getLogger("LogTrace.LivePipeline")
 
 
 def _get_hmac_secret_key() -> bytes:
@@ -32,7 +32,11 @@ def _get_hmac_secret_key() -> bytes:
     Time Complexity: O(1)
     Space Complexity: O(1)
     """
-    key = os.environ.get('LOGSHIELD_HMAC_KEY', 'logshield_realtime_dev_key_2026')
+    key = (
+        os.environ.get('LOGTRACE_HMAC_KEY')
+        or os.environ.get('LOGSHIELD_HMAC_KEY')
+        or 'logtrace_realtime_dev_key_2026'
+    )
     return key.encode('utf-8')
 
 
@@ -106,10 +110,15 @@ class LivePipelineEngine:
         # Load Isolation Forest model safely
         resolved_if_path = if_model_path
         if not os.path.exists(resolved_if_path):
-            for candidate in [
+            candidates = [
+                os.path.join("LogTrace", if_model_path),
                 os.path.join("LogShield", if_model_path),
-                os.path.join(os.path.dirname(__file__), "..", if_model_path)
-            ]:
+                os.path.join(os.path.dirname(__file__), "..", if_model_path),
+                if_model_path.replace("LogShield", "LogTrace"),
+                if_model_path.replace("LogTrace", "LogShield"),
+                os.path.join(os.path.dirname(__file__), "..", "models_saved", "isolation_forest.pkl"),
+            ]
+            for candidate in candidates:
                 if os.path.exists(candidate):
                     resolved_if_path = candidate
                     break

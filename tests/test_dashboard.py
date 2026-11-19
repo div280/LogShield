@@ -1,6 +1,6 @@
 """
 test_dashboard.py
-Unit and security tests for LogShield dashboard components, new features, and fail-closed integrity checks.
+Unit and security tests for LogTrace dashboard components, new features, and fail-closed integrity checks.
 """
 import io
 import os
@@ -29,24 +29,33 @@ from dashboard.app import (
 )
 
 
+def _file_exists(rel_path: str) -> bool:
+    return (
+        os.path.exists(rel_path)
+        or os.path.exists(os.path.join(os.path.dirname(__file__), '..', rel_path))
+        or os.path.exists(os.path.join('LogShield', rel_path))
+        or os.path.exists(os.path.join('LogTrace', rel_path))
+    )
+
+
 def test_dashboard_file_exists():
-    assert os.path.exists('dashboard/app.py')
+    assert _file_exists('dashboard/app.py')
 
 
 def test_config_file_exists():
-    assert os.path.exists('.streamlit/config.toml')
+    assert _file_exists('.streamlit/config.toml')
 
 
 def test_pdf_report_module_exists():
-    assert os.path.exists('dashboard/utils/pdf_report.py')
+    assert _file_exists('dashboard/utils/pdf_report.py')
 
 
 def test_isolation_forest_model_exists():
-    assert os.path.exists('models_saved/isolation_forest.pkl')
+    assert _file_exists('models_saved/isolation_forest.pkl')
 
 
 def test_hmac_chain_exists():
-    assert os.path.exists('models_saved/hmac_chain.json')
+    assert _file_exists('models_saved/hmac_chain.json')
 
 
 def test_streamlit_importable():
@@ -60,11 +69,11 @@ def test_plotly_importable():
 
 
 def test_threat_panels_module_exists():
-    assert os.path.exists('dashboard/utils/threat_panels.py')
+    assert _file_exists('dashboard/utils/threat_panels.py')
 
 
 def test_threat_render_module_exists():
-    assert os.path.exists('dashboard/utils/threat_render.py')
+    assert _file_exists('dashboard/utils/threat_render.py')
 
 
 def test_render_timeline_chart_builds_figure():

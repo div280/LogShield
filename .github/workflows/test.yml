@@ -1,4 +1,4 @@
-name: LogShield CI Tests
+name: LogTrace CI Tests
 on:
   push:
     branches: [ main ]

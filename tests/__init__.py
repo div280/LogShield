@@ -1,1 +1,1 @@
-"""LogShield test suite."""
+"""LogTrace test suite."""

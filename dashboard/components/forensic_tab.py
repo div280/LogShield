@@ -1,4 +1,4 @@
-"""LogShield dashboard forensic analysis component.
+"""LogTrace dashboard forensic analysis component.
 
 Provides visual elements and control flows to upload recovered .evtx files, run
 integrity check pipelines, and inspect forensic results.

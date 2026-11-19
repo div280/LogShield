@@ -279,7 +279,7 @@ def train(
     Space Complexity: O(N_windows * W)
     """
     print("=" * 60)
-    print("LOGSHIELD LSTM AUTOENCODER TRAINING")
+    print("LOGTRACE LSTM AUTOENCODER TRAINING")
     print("=" * 60)
     print(f"Loading dataset from: {csv_path}")
 
@@ -564,18 +564,18 @@ def load_lstm(
     """
     if not HAS_TF or keras is None:
         raise RuntimeError(
-            "LogShield LSTM model unavailable: TensorFlow/Keras is not installed in the current environment."
+            "LogTrace LSTM model unavailable: TensorFlow/Keras is not installed in the current environment."
         )
 
     if not os.path.exists(model_path):
         raise RuntimeError(
-            f"LogShield LSTM model unavailable: model file not found at '{model_path}'. "
+            f"LogTrace LSTM model unavailable: model file not found at '{model_path}'. "
             "Please train or provide the model file."
         )
 
     if not os.path.exists(meta_path):
         raise RuntimeError(
-            f"LogShield LSTM metadata unavailable: metadata file not found at '{meta_path}'. "
+            f"LogTrace LSTM metadata unavailable: metadata file not found at '{meta_path}'. "
             "Please train or provide the metadata file."
         )
 
@@ -586,7 +586,7 @@ def load_lstm(
         return model, meta
     except Exception as e:
         raise RuntimeError(
-            "LogShield LSTM model unavailable: failed to load model or metadata due to corruption or format incompatibility."
+            "LogTrace LSTM model unavailable: failed to load model or metadata due to corruption or format incompatibility."
         ) from None
 
 

@@ -1,8 +1,8 @@
 """
 hmac_chain.py -- HMAC-SHA256 cryptographic integrity
-chain for LogShield Windows Event Log verification.
+chain for LogTrace Windows Event Log verification.
 
-Layer 1 of LogShield dual-layer detection framework.
+Layer 1 of LogTrace dual-layer detection framework.
 Provides mathematical proof of log record tampering.
 HMAC result overrides all ML model results.
 
@@ -40,11 +40,11 @@ def _get_secret_key() -> bytes:
     Time Complexity: O(1)
     Space Complexity: O(1)
     """
-    key = os.environ.get('LOGSHIELD_HMAC_KEY', '')
+    key = os.environ.get('LOGTRACE_HMAC_KEY') or os.environ.get('LOGSHIELD_HMAC_KEY', '')
     if not key:
-        key = 'logshield_default_dev_key_change_in_prod'
+        key = 'logtrace_default_dev_key_change_in_prod'
         print("WARNING: Using default dev key.")
-        print("Set LOGSHIELD_HMAC_KEY in .env for production.")
+        print("Set LOGTRACE_HMAC_KEY in .env for production.")
     return key.encode('utf-8')
 
 
@@ -378,7 +378,7 @@ def verify_hmac_chain(
 
     total = len(df_sorted)
     flagged = int(df_sorted['hmac_flag'].sum())
-    print(f"=== LOGSHIELD HMAC CHAIN VERIFICATION ===")
+    print(f"=== LOGTRACE HMAC CHAIN VERIFICATION ===")
     print(f"Total records verified: {total:,}")
     print(f"Records flagged:        {flagged:,}")
     print(f"Records clean:          {total-flagged:,}")

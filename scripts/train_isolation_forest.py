@@ -54,9 +54,10 @@ def main(csv_path: str) -> None:
 
 
 if __name__ == '__main__':
-    data_dir = os.environ.get(
-        'LOGSHIELD_DATA_DIR',
-        r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
+    data_dir = (
+        os.environ.get('LOGTRACE_DATA_DIR')
+        or os.environ.get('LOGSHIELD_DATA_DIR')
+        or r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
     )
     default = os.path.join(data_dir, 'logshield_master_clean.csv')
     parser = argparse.ArgumentParser()

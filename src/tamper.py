@@ -1,6 +1,6 @@
 """
 tamper.py -- Simulates 3 types of anti-forensic attacks
-on Windows Event Logs for LogShield dataset generation.
+on Windows Event Logs for LogTrace dataset generation.
 Increases tampered row ratio from 0.81% to 5-7%.
 """
 import pandas as pd
@@ -221,7 +221,7 @@ def generate_labeled_dataset(input_filepath: str,
     normal = total - tampered
     ratio = (tampered / total) * 100.0
 
-    print("=== LOGSHIELD DATASET GENERATION COMPLETE ===")
+    print("=== LOGTRACE DATASET GENERATION COMPLETE ===")
     print(f"Total rows:     {total:,}")
     print(f"Normal rows:    {normal:,} ({100-ratio:.1f}%)")
     print(f"Tampered rows:  {tampered:,} ({ratio:.1f}%)")

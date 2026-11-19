@@ -1,6 +1,6 @@
 """
 test_dashboard_lstm.py -- Unit and integration tests for LSTM dashboard components.
-Follows all LogShield security, styling, and forensic rules.
+Follows all LogTrace security, styling, and forensic rules.
 """
 import os
 import sys
@@ -20,9 +20,10 @@ from dashboard.app import run_analysis_pipeline, get_cached_lstm_model
 from src.models.lstm_model import load_lstm, predict_lstm, CONT_FEATURES
 
 
-DATA_DIR = os.environ.get(
-    'LOGSHIELD_DATA_DIR',
-    r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
+DATA_DIR = (
+    os.environ.get('LOGTRACE_DATA_DIR')
+    or os.environ.get('LOGSHIELD_DATA_DIR')
+    or r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
 )
 SHUFFLE_CSV_PATH = os.path.join(DATA_DIR, 'logshield_shuffle_attacks.csv')
 CLEAN_CSV_PATH = os.path.join(DATA_DIR, 'logshield_master_clean.csv')

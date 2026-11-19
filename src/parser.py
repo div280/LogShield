@@ -1,6 +1,6 @@
 """
 parser.py -- Parses Windows .evtx files and pre-parsed
-CSV files into structured DataFrames for LogShield.
+CSV files into structured DataFrames for LogTrace.
 Input: .evtx file path OR pre-parsed CSV path
 Output: pandas DataFrame with standardized columns
 Time Complexity: O(n), Space Complexity: O(n)
@@ -59,7 +59,7 @@ def _read_csv_in_chunks(source) -> pd.DataFrame:
 
 def _standardize_csv_df(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Apply LogShield CSV normalization rules.
+    Apply LogTrace CSV normalization rules.
 
     Time Complexity: O(n)
     Space Complexity: O(n)
@@ -67,7 +67,7 @@ def _standardize_csv_df(df: pd.DataFrame) -> pd.DataFrame:
     # Standardize column headers: strip whitespace
     df.columns = [str(c).strip() for c in df.columns]
 
-    # Map common column aliases to LogShield schema
+    # Map common column aliases to LogTrace schema
     col_map = {}
     lower_to_orig = {c.lower(): c for c in df.columns}
     aliases = {

@@ -13,9 +13,10 @@ from src.hmac_chain import (
     check_chain_continuity)
 
 
-DATA_DIR = os.environ.get(
-    'LOGSHIELD_DATA_DIR',
-    r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
+DATA_DIR = (
+    os.environ.get('LOGTRACE_DATA_DIR')
+    or os.environ.get('LOGSHIELD_DATA_DIR')
+    or r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
 )
 DEFAULT_CSV = os.path.join(DATA_DIR, 'logshield_master_clean.csv')
 CHAIN_PATH = 'models_saved/hmac_chain.json'

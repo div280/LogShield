@@ -1,6 +1,6 @@
 """
 app.py
-LogShield: The forensic integrity platform
+LogTrace: The forensic integrity platform
 Enterprise SIEM grade dashboard.
 Multi-page sidebar navigation.
 Dark and light mode support.
@@ -85,7 +85,7 @@ def get_cached_hmac_chain(chain_filepath='models_saved/hmac_chain.json'):
 
 
 st.set_page_config(
-    page_title="Secura",
+    page_title="LogTrace",
     page_icon="https://img.icons8.com/fluency/48/shield.png",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -1300,7 +1300,7 @@ def make_victim_map(
                 'limit': 1
             },
             headers={
-                'User-Agent': 'LogShield/1.0'
+                'User-Agent': 'LogTrace/1.0'
             },
             timeout=5)
         data = resp.json()
@@ -2758,7 +2758,7 @@ with st.sidebar:
     st.markdown(f"""
 <div class="sidebar-brand">
     <div class="sidebar-logo">
-        LOG<span>SHIELD</span>
+        LOG<span>TRACE</span>
     </div>
     <div class="sidebar-tag">
         Forensic Integrity Platform
@@ -3916,7 +3916,7 @@ elif page == 'Findings':
                  "access."),
                 ("Engage incident response",
                  "Escalate to your IR team with this "
-                 "LogShield report. Record the exact "
+                 "LogTrace report. Record the exact "
                  "timestamp of this analysis."),
                 ("Correlate with external sources",
                  "Check network, firewall, and DNS "
@@ -4026,7 +4026,7 @@ elif page == 'Report':
                     st.download_button(
                         label="Download PDF Report",
                         data=pdf_bytes,
-                        file_name="logshield_report.pdf",
+                        file_name="logtrace_report.pdf",
                         mime="application/pdf",
                         use_container_width=True)
             except Exception as e:
@@ -4070,7 +4070,7 @@ elif page == 'Report':
                     label="Download CSV Report",
                     data=flagged.to_csv(index=False),
                     file_name=(
-                        "logshield_flagged.csv"),
+                        "logtrace_flagged.csv"),
                     mime="text/csv",
                     use_container_width=True)
             elif st.session_state.uploaded_bytes:

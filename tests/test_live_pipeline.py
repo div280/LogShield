@@ -1,5 +1,5 @@
 """
-test_live_pipeline.py -- Unit and security tests for LogShield real-time live detection pipeline.
+test_live_pipeline.py -- Unit and security tests for LogTrace real-time live detection pipeline.
 Tests dual-layer rule enforcement, HMAC forward chaining, gap detection, and model fusion.
 """
 try:

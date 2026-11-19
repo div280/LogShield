@@ -63,9 +63,10 @@ def dedup_dataset(input_path: str, output_path: str) -> dict:
 
 
 if __name__ == '__main__':
-    data_dir = os.environ.get(
-        'LOGSHIELD_DATA_DIR',
-        r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
+    data_dir = (
+        os.environ.get('LOGTRACE_DATA_DIR')
+        or os.environ.get('LOGSHIELD_DATA_DIR')
+        or r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
     )
     default_in = os.path.join(data_dir, 'logshield_master.csv')
     default_out = os.path.join(data_dir, 'logshield_master_clean.csv')

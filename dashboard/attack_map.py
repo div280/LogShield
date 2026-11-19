@@ -1,6 +1,6 @@
 """
 attack_map.py
-Simulated Global Attack Map visual component for LogShield dashboard.
+Simulated Global Attack Map visual component for LogTrace dashboard.
 Generates in-memory cyberthreat attack trajectories and glowing markers
 converging on the forensic subject machine in India.
 
@@ -281,7 +281,7 @@ def create_simulated_attack_map(
         showlegend=True
     ))
 
-    # Map visual styling matching LogShield dark/light theme
+    # Map visual styling matching LogTrace dark/light theme
     land_color = "#161D2B" if is_dark else "#D6DEE8"
     ocean_color = "#0A0D14" if is_dark else "#C9D6E3"
     country_border = (BORDER if BORDER else "#2A3649") if is_dark else "#7A8FAD"

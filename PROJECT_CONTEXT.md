@@ -1,7 +1,7 @@
-# LogShield — Project Context for AI Agent
+# LogTrace — Project Context for AI Agent
 
 ## What This Project Is
-LogShield is a dual-layer AI forensic framework that
+LogTrace is a dual-layer AI forensic framework that
 detects anti-forensic tampering in Windows Event Logs.
 
 It detects when hackers delete, modify, reorder, or
@@ -269,8 +269,8 @@ every phase without exception.
   (no actual values) so teammates know what to set:
 
   # .env.example
-  LOGSHIELD_SECRET_KEY=your_key_here
-  LOGSHIELD_ENV=development
+  LOGTRACE_SECRET_KEY=your_key_here
+  LOGTRACE_ENV=development
 
 ### Rule 6 — Prompt Injection Prevention
 - Log content must NEVER be passed directly to

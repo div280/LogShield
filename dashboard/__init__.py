@@ -1,1 +1,1 @@
-"""LogShield dashboard."""
+"""LogTrace dashboard."""

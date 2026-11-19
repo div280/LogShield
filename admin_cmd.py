@@ -1,6 +1,6 @@
 """
-admin_cmd.py -- Interactive and single-command runner for LogShield live forensic demonstration.
-Executes real Windows commands and bridges telemetry directly into LogShield live stream.
+admin_cmd.py -- Interactive and single-command runner for LogTrace live forensic demonstration.
+Executes real Windows commands and bridges telemetry directly into LogTrace live stream.
 """
 import sys
 import os
@@ -47,7 +47,7 @@ def execute_and_log(cmd_str: str) -> None:
 
     cmd_clean = cmd_str.strip()
     lower_cmd = cmd_clean.lower()
-    print(f"\n[LogShield-Admin] >>> Executing: {cmd_clean}")
+    print(f"\n[LogTrace-Admin] >>> Executing: {cmd_clean}")
 
     start_time = datetime.now(timezone.utc)
     returncode = 0
@@ -176,20 +176,20 @@ def execute_and_log(cmd_str: str) -> None:
     with open(STREAM_FILE, "a", encoding="utf-8") as f:
         f.write(json.dumps(event) + "\n")
 
-    print(f"[LogShield-Admin] Forensic Telemetry Emitted -> Record #{rid} | Event ID {eid} ({task}) | Target: {account} | Process: {proc_name}\n")
+    print(f"[LogTrace-Admin] Forensic Telemetry Emitted -> Record #{rid} | Event ID {eid} ({task}) | Target: {account} | Process: {proc_name}\n")
 
 
 def interactive_console():
     """Start an interactive command console for live forensic demonstration."""
     print("=" * 70)
-    print("   LogShield Interactive Administrator Console")
-    print("   Any command typed here runs on Windows AND streams live to LogShield SIEM")
+    print("   LogTrace Interactive Administrator Console")
+    print("   Any command typed here runs on Windows AND streams live to LogTrace SIEM")
     print("=" * 70)
     print("Type any Windows command (e.g., 'net user Yashu3 yashu /add', 'whoami', 'exit')\n")
 
     while True:
         try:
-            cmd = input("LogShield-Admin> ")
+            cmd = input("LogTrace-Admin> ")
             if not cmd.strip():
                 continue
             if cmd.strip().lower() in ("exit", "quit"):

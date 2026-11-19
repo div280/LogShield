@@ -15,9 +15,10 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 import argparse
 from src.models.lstm_model import train, evaluate, load_lstm
 
-DATA_DIR = os.environ.get(
-    'LOGSHIELD_DATA_DIR',
-    r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
+DATA_DIR = (
+    os.environ.get('LOGTRACE_DATA_DIR')
+    or os.environ.get('LOGSHIELD_DATA_DIR')
+    or r'C:\Users\shrey\OneDrive\Desktop\fdb_logshied'
 )
 DEFAULT_DATASET_PATH = os.path.join(DATA_DIR, 'logshield_shuffle_attacks.csv')
 
@@ -29,7 +30,7 @@ def main(dataset_path: str = DEFAULT_DATASET_PATH):
         sys.exit(1)
 
     t_start = time.time()
-    print("Starting LogShield LSTM Sequence Autoencoder training pipeline...\n")
+    print("Starting LogTrace LSTM Sequence Autoencoder training pipeline...\n")
 
     # 1. Train Model
     train_results = train(
